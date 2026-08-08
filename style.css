@@ -58,7 +58,13 @@ body {
     font-size: 8vmin;
 }
 .msg-Winner {
-    height: 40vmin ;
+    /* height: 40vmin; 👈 Is fixed height ko hata do */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px; /* 👈 Ye niche 'Tic Tac Toe' heading se space banaye rakhega */
 }
 .hide {
     display: none;
