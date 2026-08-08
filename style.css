@@ -26,10 +26,10 @@ body {
 }
 .buttons {
     height: 60vmin;
-     width: 70vh;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    width: 60vmin; /* 👈 70vh ko badal kar 60vmin kar do */
+    display: grid; /* 👈 flex ki jagah grid use karo */
+    grid-template-columns: repeat(3, 1fr); /* 👈 Ye line hamesha 3x3 grid banayegi */
+    justify-items: center;
     align-items: center;
     gap: 1.5vmin;
 }
