@@ -38,6 +38,7 @@ const newgamestart =() => {
     enableboxes();
     msgContainer.classList.add("hide");
     reset.classList.remove("hide");
+    count =0;
 };
 const resetgame =() => {
     turnO =true;
@@ -61,6 +62,7 @@ let showWinner = (winner) => {
     msgContainer.classList.remove("hide");
     disableboxes();
     reset.classList.add("hide");
+    return true; 
 }
 const gameDraw = () => {
   msg.innerText = `Game was a Draw. 🤝`;
@@ -75,10 +77,12 @@ let checkWinner = () => {
 
     if(pat1 != "" && pat2 != "" && pat3 != ""){
         if(pat1 === pat2 && pat2 === pat3){
-            showWinner(pat1);
+            let isWinner = showWinner(pat1);
+            if (isWinner) {
+                return true;
+            }
         }
     }
-    count = 0;
 }}
 reset.addEventListener("click",() => {
     resetgame();
