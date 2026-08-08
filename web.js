@@ -78,7 +78,7 @@ let checkWinner = () => {
             showWinner(pat1);
         }
     }
-
+    count = 0;
 }}
 reset.addEventListener("click",() => {
     resetgame();
