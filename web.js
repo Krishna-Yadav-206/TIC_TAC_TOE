@@ -4,6 +4,7 @@ let newgame =document.querySelector("#new-game");
 let winmsg =document.querySelector("#msg");
 let msgContainer =document.querySelector(".msg-Winner");
 let turnO =true //true = O , false = X
+let count =0;
 const winPattern = [
     [0,1,2],
     [0,3,6],
@@ -14,18 +15,24 @@ const winPattern = [
     [3,4,5],
     [6,7,8]];
 boxes.forEach((box) => {
-    box.addEventListener("click",() => {
-        if(turnO){
-            box.innerText ="X";
-            turnO = false;
-        }else {
-            box.innerText ="O";
-            turnO = true;
-        }
-        box.disabled = true;
-        checkWinner();
-    })
-})
+  box.addEventListener("click", () => {
+    if (turnO) {
+      box.innerText = "O";
+      turnO = false;
+    } else {
+      box.innerText = "X";
+      turnO = true;
+    }
+    box.disabled = true;
+    count++; // 👈 Har move par count 1 badhega
+
+    let isWinner = checkWinner(); // Modify checkWinner to return true if someone wins
+
+    if (count === 9 && !isWinner) {
+      gameDraw(); // 👈 9 moves ho gaye aur koi nahi jeeta toh Draw!
+    }
+  });
+});
 const newgamestart =() => {
     turnO =true;
     enableboxes();
@@ -36,6 +43,7 @@ const resetgame =() => {
     turnO =true;
     enableboxes();
     msgContainer.classList.add("hide");
+    count =0;
 }
 const disableboxes =() => {
     for(box of boxes){
@@ -54,6 +62,11 @@ let showWinner = (winner) => {
     disableboxes();
     reset.classList.add("hide");
 }
+const gameDraw = () => {
+  msg.innerText = `Game was a Draw. 🤝`;
+  msgContainer.classList.remove("hide");
+  disableBoxes(); 
+};
 let checkWinner = () => {
     for(let pattern of winPattern){
     let pat1 = boxes[pattern[0]].innerText;
